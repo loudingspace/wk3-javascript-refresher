@@ -167,3 +167,110 @@ const car5 = {
 };
 
 car5.goTo("Scotland");
+
+// accessing a property using 'this'
+// arrow functions cannot use textEmphasis:
+
+const car6 = {
+  brand: "Ford",
+  model: "Fiesta",
+  start: function () {
+    console.log(`Started
+          ${this.brand} ${this.model}`);
+  },
+};
+
+car6.start();
+//Started Ford Fiesta
+
+const car7 = {
+  brand: "Ford",
+  model: "Fiesta",
+  start: () => {
+    console.log(`Started
+      ${this.brand} ${this.model}`);
+  },
+};
+
+car7.start();
+//'Started undefined undefined'
+
+// sorting
+/*You want to render this list, but first you want to order it by the value of one of the properties. 
+For example, you want to order it by the color name, in alphabetical order: black, red, white.
+
+You can use the `sort()` method of `Array`, which takes a callback function, which takes 
+as parameters 2 objects contained in the array (which we call `a` and `b`):
+*/
+
+const list = [
+  { color: "white", size: "XXL" },
+  { color: "red", size: "XL" },
+  { color: "black", size: "M" },
+  { color: "black", size: "XL" },
+  { color: "black", size: "XX" },
+  { color: "black", size: "X" },
+];
+console.table(list);
+list.sort((a, b) => (a.color > b.color ? 1 : -1));
+
+console.table(list);
+
+list.sort((a, b) =>
+  a.color > b.color ? 1 : a.color === b.color ? (a.size > b.size ? 1 : -1) : -1,
+);
+
+console.table(list);
+
+const printNameAndAge = ({ name, age }) => {
+  console.log(name, age);
+};
+
+const person = {
+  name: "Flavio",
+  age: 38,
+};
+
+printNameAndAge(person);
+
+//or
+
+printNameAndAge({ name: "Roger", age: 9 });
+
+const donald = { name: "Donald", age: 500 };
+
+printNameAndAge(donald);
+
+printNameAndAge({ name: "Arnue", children: "3" });
+
+function test4() {
+  const name = "Cailean";
+  const age = 49;
+
+  return { name, age };
+}
+const { name, age } = test4();
+
+console.log(name, age);
+
+// using object as parameter for a function
+// (params) {
+
+function printDetails({ name, age }) {
+  console.log(name, age);
+}
+
+printDetails(donald);
+printDetails({ age: 4, name: "Smith" });
+
+// cloning objectPosition:
+g = { test: "me!" };
+g1 = g;
+
+h = { ...g };
+
+g1.test = "morgen";
+
+h.test = "you";
+
+console.log(g, g1, h);
